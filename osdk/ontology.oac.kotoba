@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-gameka-business
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gamekabusiness.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-gameka-business")
+  (:iri-base "https://itonami.cloud/ns/gameka-business#")
+
+  (class :gameka-business/GameSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:gameka-business/DomainGovernedArtifact])
+    (:primary-key :gameka-business/entityId)
+    (:required [:gameka-business/entityId :gameka-business/specName :gameka-business/version :gameka-business/isConsistent :gameka-business/estimatedCost])
+    (:invariant "A GameSpec must have isConsistent=true and estimatedCost > 0 before it can be linked to a BuildPipeline.")
+    (:meaning "Ensures every game specification conforms to the kotoba-lang/game-production vocabulary and passes consistency checks before entering the ca"))
+
+  (class :gameka-business/BuildPipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:gameka-business/DomainGovernedArtifact])
+    (:primary-key :gameka-business/entityId)
+    (:required [:gameka-business/entityId :gameka-business/buildId :gameka-business/outputDirectory :gameka-business/legsFile :gameka-business/status :gameka-business/startedAt])
+    (:invariant "A BuildPipeline in status=running must have all its AudioCues in isMirrored=false state until the build completes.")
+    (:meaning "Coordinates the multi-step kbb pipeline: spec reading, validation, runtime rendering, audio generation, and artifact mirroring."))
+
+  (class :gameka-business/AudioCue
+    (:extends [:kotoba/Resource])
+    (:implements [:gameka-business/DomainGovernedArtifact])
+    (:primary-key :gameka-business/entityId)
+    (:required [:gameka-business/entityId :gameka-business/cueName :gameka-business/renderHost :gameka-business/durationMs :gameka-business/isMirrored])
+    (:invariant "Every CatalogEntry must have a valid isicCode matching the ISIC Rev.5 structure table.")
+    (:meaning "Maintains the authoritative registry of game specifications, assigning CIDs and tracking ISIC Rev.5 classification."))
+
+  (class :gameka-business/CatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gameka-business/DomainGovernedArtifact])
+    (:primary-key :gameka-business/entityId)
+    (:required [:gameka-business/entityId :gameka-business/catalogId :gameka-business/isicCode :gameka-business/entryCount :gameka-business/lastUpdated])
+    (:invariant "An AudioCue must have a non-empty renderHost and durationMs > 0 before it can be mirrored.")
+    (:meaning "Renders audio cues on murakumo.cloud, translating game spec audio plans into concrete audio assets."))
+
+  (class :gameka-business/GraphServer
+    (:extends [:kotoba/Resource])
+    (:implements [:gameka-business/DomainGovernedArtifact])
+    (:primary-key :gameka-business/entityId)
+    (:required [:gameka-business/entityId :gameka-business/serverName :gameka-business/endpointUrl :gameka-business/isHealthy :gameka-business/uptimeSeconds])
+    (:invariant "A GraphServer with isHealthy=false must not serve any CatalogEntry until health is restored.")
+    (:meaning "Fronts all catalog, build, and serving operations through the graph server, providing a unified API surface."))
+
+  (class :gameka-business/RuntimeTemplate
+    (:extends [:kotoba/Resource])
+    (:implements [:gameka-business/DomainGovernedArtifact])
+    (:primary-key :gameka-business/entityId)
+    (:required [:gameka-business/entityId :gameka-business/templatePath :gameka-business/language :gameka-business/templateVersion :gameka-business/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Clojure template file in runtime/ used to render playable game source from a spec."))
+
+  (relation :gameka-business/specHasBuild
+    (:from :gameka-business/GameSpec)
+    (:to :gameka-business/BuildPipeline)
+    (:foreign-key :gameka-business/entityId))
+
+  (relation :gameka-business/buildProducesCue
+    (:from :gameka-business/BuildPipeline)
+    (:to :gameka-business/AudioCue)
+    (:foreign-key :gameka-business/entityId))
+
+  (relation :gameka-business/catalogContainsSpec
+    (:from :gameka-business/CatalogEntry)
+    (:to :gameka-business/GameSpec)
+    (:foreign-key :gameka-business/entityId))
+
+  (relation :gameka-business/serverServesCatalog
+    (:from :gameka-business/GraphServer)
+    (:to :gameka-business/CatalogEntry)
+    (:foreign-key :gameka-business/entityId))
+
+  (relation :gameka-business/specUsesTemplate
+    (:from :gameka-business/GameSpec)
+    (:to :gameka-business/RuntimeTemplate)
+    (:foreign-key :gameka-business/entityId))
+
+  (action :gameka-business/register-game-spec
+    (:target :gameka-business/GameSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new game specification into the catalog, validating consistency and computing initial cost estimates."))
+
+  (action :gameka-business/trigger-build
+    (:target :gameka-business/BuildPipeline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a kbb build for a given game spec, rendering runtime sources and audio cues."))
+
+  (action :gameka-business/mirror-audio-cue
+    (:target :gameka-business/AudioCue)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mirrors a rendered audio artifact from murakumo.cloud to the persistent artifact store."))
+
+  (action :gameka-business/refresh-catalog
+    (:target :gameka-business/CatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-indexes the catalog from the current state of specs/ and build history."))
+
+  (action :gameka-business/health-check-server
+    (:target :gameka-business/GraphServer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Pings the graph server endpoint and updates its health status."))
+
+)
