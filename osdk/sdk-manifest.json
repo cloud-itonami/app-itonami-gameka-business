@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gameka-business-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiGamekaBusiness",
+  "ontologySha256": "cd1b37ea64d563fadfe85294bc0a8cee51943d073062d2fd1e7ae64219c0ee4f",
+  "ontologyMetadataSha256": "bd26ce569fc711afd95a4bcb2813648696c189722405d3e4f524908df80223c2",
+  "sdkTreeSha256": "b92b25af1a84c885cfe50e11b30e6e5a02ca7040f53ed0a20cbab62921b74499",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8e0eb84ffabb5c33b78ec136e83a305d19f7c1f119892fc0fb92bc995959ee9d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a9a702c78a7566e765709401587d0fc399013f4534d52380274cbf5d1e023e04"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "131e896a56e0e86bf6bd1fed7d519d76a112d0ebdd3497f061851b8b01b77769"
+    },
+    {
+      "path": "sdk/ontology/actions/healthCheckServer.ts",
+      "sha256": "1a8fa54a597d95bc8260ff8398c468bf831bce6fb9e2babe1399b7b5a5071e21"
+    },
+    {
+      "path": "sdk/ontology/actions/mirrorAudioCue.ts",
+      "sha256": "4b5433e3d31200781ce58c1903557269792fff564c5e739a734d9fe7764ec924"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshCatalog.ts",
+      "sha256": "44e0b4527d709bdaeeade86775b497465a7678ba50cc7c9295bcdd39aebf3a72"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGameSpec.ts",
+      "sha256": "d5bb5d39e29317291d63b782fecc1b39772aab718a570f52448fd2aa542509df"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerBuild.ts",
+      "sha256": "493b54f07107f5c4a445b25343b08af3a6921f87f4ee5738d82d47765c99b77a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "236637f0af293ee4c493334bdfc3adaba990197d9cb553c75964c0e1a158b588"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "94f0216e1c1a71cec14f82e273252d9acd59f2ce248e3bf9f85f325147cd4c74"
+    },
+    {
+      "path": "sdk/ontology/objects/AudioCue.ts",
+      "sha256": "d7a6794738c64621f9ba1c2fd6feb276d0f5241d08bd6da1f6de70b5ac6c44db"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildPipeline.ts",
+      "sha256": "17f0b52bebf30821f244efd41ec1b40016d70b31c138290897e44e64debf912f"
+    },
+    {
+      "path": "sdk/ontology/objects/CatalogEntry.ts",
+      "sha256": "89dae544d0e6652ad6f35b6e3a368cd29d45167a58a906482dde0fcec05ab01f"
+    },
+    {
+      "path": "sdk/ontology/objects/GameSpec.ts",
+      "sha256": "6881675f7700812cabf1f84bdc94b2eff1ecd22832fd960e123ba1e55057bef0"
+    },
+    {
+      "path": "sdk/ontology/objects/GraphServer.ts",
+      "sha256": "c4794f535872b63683f614d04ab7492a04d1fda3ae61afa0951858d02972f83f"
+    },
+    {
+      "path": "sdk/ontology/objects/RuntimeTemplate.ts",
+      "sha256": "8e2bf3baf0ea373d539e0f6f2fec864f7ecdb0721372b247f0d4eab3ef906ae1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
