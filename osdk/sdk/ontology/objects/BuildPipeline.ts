@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GameSpec } from './GameSpec.js';
-import type { AudioCue } from './AudioCue.js';
+import type { RuntimeTemplate } from './RuntimeTemplate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +19,23 @@ import type {
 export namespace BuildPipeline {
   export type PropertyKeys =
     | 'buildId'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'legsFile'
-    | 'outputDirectory'
+    | 'legCount'
+    | 'ontologyVerificationState'
+    | 'outputPath'
+    | 'repositoryAnchorId'
     | 'startedAt'
-    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly audioCues: AudioCue.ObjectSet;
+    readonly renderedTemplates: RuntimeTemplate.ObjectSet;
     readonly sourceSpec: $SingleLinkAccessor<GameSpec>;
   }
 
@@ -43,6 +46,18 @@ export namespace BuildPipeline {
      *   display name: 'BuildId'
      */
     readonly buildId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +91,33 @@ export namespace BuildPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'LegsFile'
+     *   display name: 'LegCount'
      */
-    readonly legsFile: $PropType['string'] | undefined;
+    readonly legCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputDirectory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outputDirectory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutputPath'
+     */
+    readonly outputPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
     strictProps: BuildPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BuildPipeline';
-    description: 'A kbb invocation that reads a spec, checks it, renders runtime sources, and mirrors artifacts.';
+    description: 'A build execution that turns a game spec into playable runtime sources via kbb produce legs.';
     displayName: 'Build Pipeline';
     icon: {
       type: 'blueprint';
@@ -148,13 +169,13 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      audioCues: $ObjectMetadata.Link<AudioCue, true>;
+      renderedTemplates: $ObjectMetadata.Link<RuntimeTemplate, true>;
       sourceSpec: $ObjectMetadata.Link<GameSpec, false>;
     };
     pluralDisplayName: '';
@@ -167,6 +188,18 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
        *   display name: 'BuildId'
        */
       buildId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +233,33 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LegsFile'
+       *   display name: 'LegCount'
        */
-      legsFile: $PropertyDef<'string', 'nullable', 'single'>;
+      legCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputDirectory'
+       *   display name: 'OntologyVerificationState'
        */
-      outputDirectory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutputPath'
+       */
+      outputPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

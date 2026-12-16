@@ -3,7 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BuildPipeline } from './BuildPipeline.js';
 import type { CatalogEntry } from './CatalogEntry.js';
-import type { RuntimeTemplate } from './RuntimeTemplate.js';
+import type { AudioCue } from './AudioCue.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +21,43 @@ import type {
 
 export namespace GameSpec {
   export type PropertyKeys =
+    | 'balanceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedCost'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConsistent'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'specName'
+    | 'specVersion'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
+    readonly audioCues: AudioCue.ObjectSet;
     readonly builds: BuildPipeline.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly catalogEntry: $SingleLinkAccessor<CatalogEntry>;
-    readonly templates: RuntimeTemplate.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BalanceScore'
+     */
+    readonly balanceScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +79,6 @@ export namespace GameSpec {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedCost'
-     */
-    readonly estimatedCost: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,15 +91,39 @@ export namespace GameSpec {
     /**
      *   property status: active
      *
-     *   display name: 'IsConsistent'
+     *   display name: 'IsRegistered'
      */
-    readonly isConsistent: $PropType['boolean'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SpecName'
      */
     readonly specName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecVersion'
+     */
+    readonly specVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,12 +136,6 @@ export namespace GameSpec {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +166,7 @@ export interface GameSpec extends $ObjectTypeDefinition {
     strictProps: GameSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GameSpec';
-    description: 'A declarative specification for a game, stored in specs/, defining mechanics, balance, and runtime knobs.';
+    description: 'A declarative game specification read from specs/ that defines gameplay rules, balance parameters, and runtime knobs for a build.';
     displayName: 'Game Specification';
     icon: {
       type: 'blueprint';
@@ -143,20 +175,34 @@ export interface GameSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      audioCues: $ObjectMetadata.Link<AudioCue, true>;
       builds: $ObjectMetadata.Link<BuildPipeline, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       catalogEntry: $ObjectMetadata.Link<CatalogEntry, false>;
-      templates: $ObjectMetadata.Link<RuntimeTemplate, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BalanceScore'
+       */
+      balanceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,12 +224,6 @@ export interface GameSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedCost'
-       */
-      estimatedCost: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,15 +236,39 @@ export interface GameSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConsistent'
+       *   display name: 'IsRegistered'
        */
-      isConsistent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SpecName'
        */
       specName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecVersion'
+       */
+      specVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,12 +281,6 @@ export interface GameSpec extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.GameSpec';
     status: 'ACTIVE';

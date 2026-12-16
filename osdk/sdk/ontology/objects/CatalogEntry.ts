@@ -18,36 +18,52 @@ import type {
 
 export namespace CatalogEntry {
   export type PropertyKeys =
-    | 'catalogId'
+    | 'canonicalTargetId'
+    | 'catalogKey'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
-    | 'entryCount'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'isicCode'
-    | 'lastUpdated'
+    | 'lastRefreshedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly indexedSpecs: GameSpec.ObjectSet;
     readonly servingServer: $SingleLinkAccessor<GraphServer>;
-    readonly specs: GameSpec.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogKey'
+     */
+    readonly catalogKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +79,6 @@ export namespace CatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryCount'
-     */
-    readonly entryCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,15 +91,33 @@ export namespace CatalogEntry {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsicCode'
      */
     readonly isicCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastRefreshedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastRefreshedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
     strictProps: CatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CatalogEntry';
-    description: 'A registry entry in the gameka catalog, linking specs to their build history and metadata.';
+    description: 'A registry entry in the gameka catalog that indexes available game specs and their metadata.';
     displayName: 'Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -141,14 +169,14 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      indexedSpecs: $ObjectMetadata.Link<GameSpec, true>;
       servingServer: $ObjectMetadata.Link<GraphServer, false>;
-      specs: $ObjectMetadata.Link<GameSpec, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,15 +185,27 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogKey'
+       */
+      catalogKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,12 +221,6 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryCount'
-       */
-      entryCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,15 +233,33 @@ export interface CatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsicCode'
        */
       isicCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastRefreshedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRefreshedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

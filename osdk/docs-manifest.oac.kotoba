@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-gameka-business
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.gamekabusiness.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-gameka-business")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4772)
+    (:md/sha256 "ea984e596fa56f96b8fa6bd85eb26e536de1aac7b3f81de57c88d0ca46c2690f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "clj/README.md")
+    (:md/role :readme)
+    (:md/bytes 547)
+    (:md/sha256 "e072b7acb714991fd32f48713311ad43802620d1db2201991f58dc09e3705518"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1938)
+    (:md/sha256 "8661a57240827559bf4845168a9348a77d11f208181948730b8e90922a1c5116"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/profiles/gameka/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4911)
+    (:md/sha256 "84ad93a71f1f50ffac66c7dfdf40de43d76d9b5151322aa036b24ac7c4ad5d6a"))
+
+)
