@@ -17,6 +17,7 @@ import type {
 
 export namespace GraphServer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'endpointUrl'
@@ -24,16 +25,26 @@ export namespace GraphServer {
     | 'executionMode'
     | 'governanceStatus'
     | 'isHealthy'
+    | 'lastHealthCheckAt'
+    | 'ontologyVerificationState'
+    | 'port'
+    | 'repositoryAnchorId'
     | 'serverName'
     | 'updatedAt'
     | 'uptimeSeconds'
     | 'validationDigest';
 
   export interface Links {
-    readonly servedCatalogs: CatalogEntry.ObjectSet;
+    readonly servedEntries: CatalogEntry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +87,30 @@ export namespace GraphServer {
      *   display name: 'IsHealthy'
      */
     readonly isHealthy: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastHealthCheckAt'
+     */
+    readonly lastHealthCheckAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Port'
+     */
+    readonly port: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface GraphServer extends $ObjectTypeDefinition {
     strictProps: GraphServer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GraphServer';
-    description: 'The graph server (gameka.graphs.registry) that fronts catalog, build, and serving operations.';
+    description: 'The graph server instance that fronts catalog, builds, and runtime serving for the gameka business layer.';
     displayName: 'Graph Server';
     icon: {
       type: 'blueprint';
@@ -139,18 +174,24 @@ export interface GraphServer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servedCatalogs: $ObjectMetadata.Link<CatalogEntry, true>;
+      servedEntries: $ObjectMetadata.Link<CatalogEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,6 +234,30 @@ export interface GraphServer extends $ObjectTypeDefinition {
        *   display name: 'IsHealthy'
        */
       isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastHealthCheckAt'
+       */
+      lastHealthCheckAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Port'
+       */
+      port: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

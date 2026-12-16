@@ -2,7 +2,7 @@
   "actionTypes": {
     "health-check-server": {
       "apiName": "health-check-server",
-      "description": "Pings the graph server endpoint and updates its health status.",
+      "description": "Pings the graph server endpoint and updates isHealthy and lastHealthCheckAt accordingly.",
       "displayName": "Health Check Server",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -115,7 +124,43 @@
           },
           "description": "",
           "displayName": "IsHealthy",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastHealthCheckAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastHealthCheckAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "port": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Port",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "serverName": {
@@ -160,7 +205,7 @@
     },
     "mirror-audio-cue": {
       "apiName": "mirror-audio-cue",
-      "description": "Mirrors a rendered audio artifact from murakumo.cloud to the persistent artifact store.",
+      "description": "Copies an audio cue asset to the persistent audio store, setting isMirrored to true.",
       "displayName": "Mirror Audio Cue",
       "operations": [
         {
@@ -169,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -184,6 +238,15 @@
           },
           "description": "",
           "displayName": "CueName",
+          "required": true,
+          "typeClasses": []
+        },
+        "cueType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CueType",
           "required": true,
           "typeClasses": []
         },
@@ -285,13 +348,22 @@
           "required": false,
           "typeClasses": []
         },
-        "renderHost": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RenderHost",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -311,6 +383,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "volumeLevel": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VolumeLevel",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.mirror-audio-cue",
@@ -318,7 +399,7 @@
     },
     "refresh-catalog": {
       "apiName": "refresh-catalog",
-      "description": "Re-indexes the catalog from the current state of specs/ and build history.",
+      "description": "Re-indexes all registered game specs into the catalog, updating lastRefreshedAt and syncing isActive status.",
       "displayName": "Refresh Catalog",
       "operations": [
         {
@@ -327,12 +408,21 @@
         }
       ],
       "parameters": {
-        "catalogId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalogId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogKey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CatalogKey",
           "required": true,
           "typeClasses": []
         },
@@ -342,6 +432,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -360,15 +459,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EntryCount",
           "required": true,
           "typeClasses": []
         },
@@ -434,6 +524,15 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
         "isicCode": {
           "dataType": {
             "type": "string"
@@ -443,12 +542,30 @@
           "required": true,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastRefreshedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastRefreshedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -476,8 +593,8 @@
     },
     "register-game-spec": {
       "apiName": "register-game-spec",
-      "description": "Registers a new game specification into the catalog, validating consistency and computing initial cost estimates.",
-      "displayName": "Register Game Specification",
+      "description": "Admits a game specification into the catalog after validation, setting isRegistered to true and recording the registration timestamp.",
+      "displayName": "Register Game Spec",
       "operations": [
         {
           "objectTypeApiName": "GameSpec",
@@ -485,6 +602,24 @@
         }
       ],
       "parameters": {
+        "balanceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BalanceScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -510,15 +645,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "estimatedCost": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EstimatedCost",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -583,13 +709,40 @@
             }
           }
         },
-        "isConsistent": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConsistent",
-          "required": true,
+          "displayName": "IsRegistered",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "specName": {
@@ -598,6 +751,15 @@
           },
           "description": "",
           "displayName": "SpecName",
+          "required": true,
+          "typeClasses": []
+        },
+        "specVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpecVersion",
           "required": true,
           "typeClasses": []
         },
@@ -618,15 +780,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-game-spec",
@@ -634,7 +787,7 @@
     },
     "trigger-build": {
       "apiName": "trigger-build",
-      "description": "Initiates a kbb build for a given game spec, rendering runtime sources and audio cues.",
+      "description": "Initiates a kbb produce build for a given game spec, creating a new BuildPipeline record with executionMode set and startedAt timestamped.",
       "displayName": "Trigger Build",
       "operations": [
         {
@@ -650,6 +803,24 @@
           "description": "",
           "displayName": "BuildId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -741,22 +912,40 @@
             }
           }
         },
-        "legsFile": {
+        "legCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "LegsFile",
+          "displayName": "LegCount",
           "required": true,
           "typeClasses": []
         },
-        "outputDirectory": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutputDirectory",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutputPath",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "startedAt": {
@@ -765,15 +954,6 @@
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
           "required": false,
           "typeClasses": []
         },
@@ -802,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-gameka-business under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AudioCue": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,12 +1093,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingBuild",
+          "apiName": "sourceSpec",
           "cardinality": "ONE",
-          "displayName": "producingBuild",
+          "displayName": "sourceSpec",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BuildPipeline.build-produces-cue.AudioCue",
-          "objectTypeApiName": "BuildPipeline",
+          "linkTypeRid": "ri.GameSpec.game-spec-audio-cue.AudioCue",
+          "objectTypeApiName": "GameSpec",
           "status": "ACTIVE"
         }
       ],
@@ -934,7 +1106,7 @@
         "aliases": [],
         "apiName": "AudioCue",
         "datasources": [],
-        "description": "An individual audio asset rendered on murakumo.cloud for a game build.",
+        "description": "An audio cue plan entry that prevents a build from being silent, mapped from the game spec's audio section.",
         "displayName": "Audio Cue",
         "icon": {
           "color": "#2D72D2",
@@ -944,6 +1116,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AudioCue.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -962,6 +1146,18 @@
             },
             "displayName": "CueName",
             "rid": "ri.AudioCue.cueName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cueType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CueType",
+            "rid": "ri.AudioCue.cueType",
             "status": {
               "type": "active"
             },
@@ -1040,12 +1236,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderHost": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RenderHost",
-            "rid": "ri.AudioCue.renderHost",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AudioCue.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AudioCue.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1075,6 +1283,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "volumeLevel": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VolumeLevel",
+            "rid": "ri.AudioCue.volumeLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AudioCue",
@@ -1086,7 +1306,7 @@
     "BuildPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1099,16 +1319,16 @@
           "cardinality": "ONE",
           "displayName": "sourceSpec",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GameSpec.spec-has-build.BuildPipeline",
+          "linkTypeRid": "ri.GameSpec.game-spec-build-pipeline.BuildPipeline",
           "objectTypeApiName": "GameSpec",
           "status": "ACTIVE"
         },
         {
-          "apiName": "audioCues",
+          "apiName": "renderedTemplates",
           "cardinality": "MANY",
-          "displayName": "audioCues",
-          "linkTypeRid": "ri.BuildPipeline.build-produces-cue.AudioCue",
-          "objectTypeApiName": "AudioCue",
+          "displayName": "renderedTemplates",
+          "linkTypeRid": "ri.BuildPipeline.build-pipeline-runtime-template.RuntimeTemplate",
+          "objectTypeApiName": "RuntimeTemplate",
           "status": "ACTIVE"
         }
       ],
@@ -1116,7 +1336,7 @@
         "aliases": [],
         "apiName": "BuildPipeline",
         "datasources": [],
-        "description": "A kbb invocation that reads a spec, checks it, renders runtime sources, and mirrors artifacts.",
+        "description": "A build execution that turns a game spec into playable runtime sources via kbb produce legs.",
         "displayName": "Build Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1132,6 +1352,30 @@
             },
             "displayName": "BuildId",
             "rid": "ri.BuildPipeline.buildId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuildPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.BuildPipeline.completedAt",
             "status": {
               "type": "active"
             },
@@ -1198,24 +1442,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "legsFile": {
+          "legCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "LegsFile",
-            "rid": "ri.BuildPipeline.legsFile",
+            "displayName": "LegCount",
+            "rid": "ri.BuildPipeline.legCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outputDirectory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutputDirectory",
-            "rid": "ri.BuildPipeline.outputDirectory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuildPipeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outputPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutputPath",
+            "rid": "ri.BuildPipeline.outputPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuildPipeline.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1228,18 +1496,6 @@
             },
             "displayName": "StartedAt",
             "rid": "ri.BuildPipeline.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.BuildPipeline.status",
             "status": {
               "type": "active"
             },
@@ -1280,7 +1536,7 @@
     "CatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1289,10 +1545,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "specs",
+          "apiName": "indexedSpecs",
           "cardinality": "MANY",
-          "displayName": "specs",
-          "linkTypeRid": "ri.CatalogEntry.catalog-contains-spec.GameSpec",
+          "displayName": "indexedSpecs",
+          "linkTypeRid": "ri.CatalogEntry.catalog-entry-game-spec.GameSpec",
           "objectTypeApiName": "GameSpec",
           "status": "ACTIVE"
         },
@@ -1301,7 +1557,7 @@
           "cardinality": "ONE",
           "displayName": "servingServer",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GraphServer.server-serves-catalog.CatalogEntry",
+          "linkTypeRid": "ri.GraphServer.graph-server-catalog-entry.CatalogEntry",
           "objectTypeApiName": "GraphServer",
           "status": "ACTIVE"
         }
@@ -1310,7 +1566,7 @@
         "aliases": [],
         "apiName": "CatalogEntry",
         "datasources": [],
-        "description": "A registry entry in the gameka catalog, linking specs to their build history and metadata.",
+        "description": "A registry entry in the gameka catalog that indexes available game specs and their metadata.",
         "displayName": "Catalog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1320,12 +1576,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogId",
-            "rid": "ri.CatalogEntry.catalogId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CatalogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogKey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CatalogKey",
+            "rid": "ri.CatalogEntry.catalogKey",
             "status": {
               "type": "active"
             },
@@ -1338,6 +1606,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CatalogEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.CatalogEntry.displayName",
             "status": {
               "type": "active"
             },
@@ -1368,18 +1648,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EntryCount",
-            "rid": "ri.CatalogEntry.entryCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1404,6 +1672,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.CatalogEntry.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isicCode": {
             "dataType": {
               "type": "string"
@@ -1416,12 +1696,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastRefreshedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CatalogEntry.lastUpdated",
+            "displayName": "LastRefreshedAt",
+            "rid": "ri.CatalogEntry.lastRefreshedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CatalogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CatalogEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1462,7 +1766,7 @@
     "GameSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1474,7 +1778,7 @@
           "apiName": "builds",
           "cardinality": "MANY",
           "displayName": "builds",
-          "linkTypeRid": "ri.GameSpec.spec-has-build.BuildPipeline",
+          "linkTypeRid": "ri.GameSpec.game-spec-build-pipeline.BuildPipeline",
           "objectTypeApiName": "BuildPipeline",
           "status": "ACTIVE"
         },
@@ -1483,16 +1787,34 @@
           "cardinality": "ONE",
           "displayName": "catalogEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CatalogEntry.catalog-contains-spec.GameSpec",
+          "linkTypeRid": "ri.CatalogEntry.catalog-entry-game-spec.GameSpec",
           "objectTypeApiName": "CatalogEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "templates",
+          "apiName": "audioCues",
           "cardinality": "MANY",
-          "displayName": "templates",
-          "linkTypeRid": "ri.GameSpec.spec-uses-template.RuntimeTemplate",
-          "objectTypeApiName": "RuntimeTemplate",
+          "displayName": "audioCues",
+          "linkTypeRid": "ri.GameSpec.game-spec-audio-cue.AudioCue",
+          "objectTypeApiName": "AudioCue",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gameka-business-to-repository-anchor.GameSpec",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gameka-business-to-canonical-parent.GameSpec",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1500,7 +1822,7 @@
         "aliases": [],
         "apiName": "GameSpec",
         "datasources": [],
-        "description": "A declarative specification for a game, stored in specs/, defining mechanics, balance, and runtime knobs.",
+        "description": "A declarative game specification read from specs/ that defines gameplay rules, balance parameters, and runtime knobs for a build.",
         "displayName": "Game Specification",
         "icon": {
           "color": "#2D72D2",
@@ -1510,6 +1832,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "balanceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BalanceScore",
+            "rid": "ri.GameSpec.balanceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GameSpec.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1546,18 +1892,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedCost": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EstimatedCost",
-            "rid": "ri.GameSpec.estimatedCost",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1582,12 +1916,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConsistent": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsConsistent",
-            "rid": "ri.GameSpec.isConsistent",
+            "displayName": "IsRegistered",
+            "rid": "ri.GameSpec.isRegistered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GameSpec.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.GameSpec.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GameSpec.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1600,6 +1970,18 @@
             },
             "displayName": "SpecName",
             "rid": "ri.GameSpec.specName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpecVersion",
+            "rid": "ri.GameSpec.specVersion",
             "status": {
               "type": "active"
             },
@@ -1629,18 +2011,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Version",
-            "rid": "ri.GameSpec.version",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.GameSpec",
@@ -1652,7 +2022,7 @@
     "GraphServer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1661,10 +2031,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedCatalogs",
+          "apiName": "servedEntries",
           "cardinality": "MANY",
-          "displayName": "servedCatalogs",
-          "linkTypeRid": "ri.GraphServer.server-serves-catalog.CatalogEntry",
+          "displayName": "servedEntries",
+          "linkTypeRid": "ri.GraphServer.graph-server-catalog-entry.CatalogEntry",
           "objectTypeApiName": "CatalogEntry",
           "status": "ACTIVE"
         }
@@ -1673,7 +2043,7 @@
         "aliases": [],
         "apiName": "GraphServer",
         "datasources": [],
-        "description": "The graph server (gameka.graphs.registry) that fronts catalog, build, and serving operations.",
+        "description": "The graph server instance that fronts catalog, builds, and runtime serving for the gameka business layer.",
         "displayName": "Graph Server",
         "icon": {
           "color": "#2D72D2",
@@ -1683,6 +2053,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GraphServer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1767,6 +2149,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastHealthCheckAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastHealthCheckAt",
+            "rid": "ri.GraphServer.lastHealthCheckAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GraphServer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "port": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Port",
+            "rid": "ri.GraphServer.port",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GraphServer.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "serverName": {
             "dataType": {
               "type": "string"
@@ -1825,7 +2255,7 @@
     "RuntimeTemplate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1834,12 +2264,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "usedBySpec",
+          "apiName": "sourceBuild",
           "cardinality": "ONE",
-          "displayName": "usedBySpec",
+          "displayName": "sourceBuild",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GameSpec.spec-uses-template.RuntimeTemplate",
-          "objectTypeApiName": "GameSpec",
+          "linkTypeRid": "ri.BuildPipeline.build-pipeline-runtime-template.RuntimeTemplate",
+          "objectTypeApiName": "BuildPipeline",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2277,7 @@
         "aliases": [],
         "apiName": "RuntimeTemplate",
         "datasources": [],
-        "description": "A Clojure template file in runtime/ used to render playable game source from a spec.",
+        "description": "A Clojure template in runtime/ that is rendered into playable source code during a build.",
         "displayName": "Runtime Template",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2287,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RuntimeTemplate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1929,12 +2371,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "language": {
+          "lastRenderedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastRenderedAt",
+            "rid": "ri.RuntimeTemplate.lastRenderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Language",
-            "rid": "ri.RuntimeTemplate.language",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RuntimeTemplate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RenderCount",
+            "rid": "ri.RuntimeTemplate.renderCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RuntimeTemplate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "templateName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TemplateName",
+            "rid": "ri.RuntimeTemplate.templateName",
             "status": {
               "type": "active"
             },
@@ -1947,18 +2437,6 @@
             },
             "displayName": "TemplatePath",
             "rid": "ri.RuntimeTemplate.templatePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "templateVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TemplateVersion",
-            "rid": "ri.RuntimeTemplate.templateVersion",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2473,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "gamekaBusinessGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "gamekaBusinessGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gameka-business-to-repository-anchor.GameSpec",
+          "objectTypeApiName": "GameSpec",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "gamekaBusinessDomainItems",
+          "cardinality": "MANY",
+          "displayName": "gamekaBusinessDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gameka-business-to-canonical-parent.GameSpec",
+          "objectTypeApiName": "GameSpec",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGamekaBusiness",
-    "description": "Ontology for the business layer of game making: catalog of gameSpecs, build pipelines, audio rendering, and serving infrastructure.",
+    "description": "The business layer of game making: catalog of game specs, build pipelines, audio cues, runtime templates, and the graph server that fronts all of it.",
     "displayName": "Gameka Business Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gameka-business-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

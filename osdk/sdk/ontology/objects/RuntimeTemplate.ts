@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GameSpec } from './GameSpec.js';
+import type { BuildPipeline } from './BuildPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace RuntimeTemplate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'language'
+    | 'lastRenderedAt'
+    | 'ontologyVerificationState'
+    | 'renderCount'
+    | 'repositoryAnchorId'
+    | 'templateName'
     | 'templatePath'
-    | 'templateVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly usedBySpec: $SingleLinkAccessor<GameSpec>;
+    readonly sourceBuild: $SingleLinkAccessor<BuildPipeline>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +83,39 @@ export namespace RuntimeTemplate {
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'LastRenderedAt'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly lastRenderedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderCount'
+     */
+    readonly renderCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TemplateName'
+     */
+    readonly templateName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TemplatePath'
      */
     readonly templatePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TemplateVersion'
-     */
-    readonly templateVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface RuntimeTemplate extends $ObjectTypeDefinition {
     strictProps: RuntimeTemplate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RuntimeTemplate';
-    description: 'A Clojure template file in runtime/ used to render playable game source from a spec.';
+    description: 'A Clojure template in runtime/ that is rendered into playable source code during a build.';
     displayName: 'Runtime Template';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface RuntimeTemplate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedBySpec: $ObjectMetadata.Link<GameSpec, false>;
+      sourceBuild: $ObjectMetadata.Link<BuildPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +224,39 @@ export interface RuntimeTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'LastRenderedAt'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      lastRenderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderCount'
+       */
+      renderCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TemplateName'
+       */
+      templateName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TemplatePath'
        */
       templatePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TemplateVersion'
-       */
-      templateVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

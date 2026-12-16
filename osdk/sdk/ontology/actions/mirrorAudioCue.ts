@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace mirrorAudioCue {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -19,6 +25,12 @@ export namespace mirrorAudioCue {
     };
     cueName: {
       displayName: 'CueName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    cueType: {
+      displayName: 'CueType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,10 +71,16 @@ export namespace mirrorAudioCue {
       nullable: true;
       type: 'boolean';
     };
-    renderHost: {
-      displayName: 'RenderHost';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,15 +95,25 @@ export namespace mirrorAudioCue {
       nullable: false;
       type: 'string';
     };
+    volumeLevel: {
+      displayName: 'VolumeLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
   };
 
   /**
-   * Mirrors a rendered audio artifact from murakumo.cloud to the persistent artifact store.
+   * Copies an audio cue asset to the persistent audio store, setting isMirrored to true.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cueName: ActionParam.PrimitiveType<'string'>;
+
+    readonly cueType: ActionParam.PrimitiveType<'string'>;
 
     readonly durationMs: ActionParam.PrimitiveType<'integer'>;
 
@@ -99,17 +127,21 @@ export namespace mirrorAudioCue {
 
     readonly isMirrored?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly renderHost: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly volumeLevel?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mirrors a rendered audio artifact from murakumo.cloud to the persistent artifact store.
+     * Copies an audio cue asset to the persistent audio store, setting isMirrored to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: mirrorAudioCue.Params,
@@ -124,28 +156,32 @@ export namespace mirrorAudioCue {
 }
 
 /**
- * Mirrors a rendered audio artifact from murakumo.cloud to the persistent artifact store.
+ * Copies an audio cue asset to the persistent audio store, setting isMirrored to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} cueName
+ * @param {ActionParam.PrimitiveType<"string">} cueType
  * @param {ActionParam.PrimitiveType<"integer">} durationMs
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isMirrored]
- * @param {ActionParam.PrimitiveType<"string">} renderHost
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} [volumeLevel]
  */
 export interface mirrorAudioCue extends ActionDefinition<mirrorAudioCue.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'mirrorAudioCue';
-    description: 'Mirrors a rendered audio artifact from murakumo.cloud to the persistent artifact store.';
+    description: 'Copies an audio cue asset to the persistent audio store, setting isMirrored to true.';
     displayName: 'Mirror Audio Cue';
     modifiedEntities: {
       AudioCue: {

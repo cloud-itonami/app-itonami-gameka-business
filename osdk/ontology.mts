@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-gameka-business under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,24 @@ export const objGameSpec = defineObject({
   apiName: "GameSpec",
   displayName: "Game Specification",
   pluralDisplayName: "Game Specifications",
-  description: "A declarative specification for a game, stored in specs/, defining mechanics, balance, and runtime knobs.",
+  description: "A declarative game specification read from specs/ that defines gameplay rules, balance parameters, and runtime knobs for a build.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     specName: str(),
-    version: str(),
-    isConsistent: bool(),
-    estimatedCost: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    specVersion: str(),
+    balanceScore: dbl(),
+    isRegistered: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,44 +155,24 @@ export const objBuildPipeline = defineObject({
   apiName: "BuildPipeline",
   displayName: "Build Pipeline",
   pluralDisplayName: "Build Pipelines",
-  description: "A kbb invocation that reads a spec, checks it, renders runtime sources, and mirrors artifacts.",
+  description: "A build execution that turns a game spec into playable runtime sources via kbb produce legs.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     buildId: str(),
-    outputDirectory: str(),
-    legsFile: str(),
-    status: str(),
+    outputPath: str(),
+    legCount: int(),
     startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAudioCue = defineObject({
-  apiName: "AudioCue",
-  displayName: "Audio Cue",
-  pluralDisplayName: "Audio Cues",
-  description: "An individual audio asset rendered on murakumo.cloud for a game build.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    cueName: str(),
-    renderHost: str(),
-    durationMs: int(),
-    isMirrored: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,20 +182,51 @@ export const objCatalogEntry = defineObject({
   apiName: "CatalogEntry",
   displayName: "Catalog Entry",
   pluralDisplayName: "Catalog Entrys",
-  description: "A registry entry in the gameka catalog, linking specs to their build history and metadata.",
+  description: "A registry entry in the gameka catalog that indexes available game specs and their metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    catalogId: str(),
+    catalogKey: str(),
+    displayName: str(),
     isicCode: str(),
-    entryCount: int(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    lastRefreshedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAudioCue = defineObject({
+  apiName: "AudioCue",
+  displayName: "Audio Cue",
+  pluralDisplayName: "Audio Cues",
+  description: "An audio cue plan entry that prevents a build from being silent, mapped from the game spec's audio section.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cueName: str(),
+    cueType: str(),
+    durationMs: int(),
+    volumeLevel: dbl(),
+    isMirrored: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,7 +236,7 @@ export const objGraphServer = defineObject({
   apiName: "GraphServer",
   displayName: "Graph Server",
   pluralDisplayName: "Graph Servers",
-  description: "The graph server (gameka.graphs.registry) that fronts catalog, build, and serving operations.",
+  description: "The graph server instance that fronts catalog, builds, and runtime serving for the gameka business layer.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -185,12 +244,17 @@ export const objGraphServer = defineObject({
     entityId: str(),
     serverName: str(),
     endpointUrl: str(),
+    port: int(),
     isHealthy: bool(),
+    lastHealthCheckAt: ts(),
     uptimeSeconds: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,27 +264,31 @@ export const objRuntimeTemplate = defineObject({
   apiName: "RuntimeTemplate",
   displayName: "Runtime Template",
   pluralDisplayName: "Runtime Templates",
-  description: "A Clojure template file in runtime/ used to render playable game source from a spec.",
+  description: "A Clojure template in runtime/ that is rendered into playable source code during a build.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    templateName: str(),
     templatePath: str(),
-    language: str(),
-    templateVersion: str(),
+    renderCount: int(),
+    lastRenderedAt: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSpecHasBuild = defineLink({
-  apiName: "specHasBuild",
+export const linkGameSpecBuildPipeline = defineLink({
+  apiName: "gameSpecBuildPipeline",
   one: {
     object: objGameSpec,
     metadata: {
@@ -242,37 +310,14 @@ export const linkSpecHasBuild = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBuildProducesCue = defineLink({
-  apiName: "buildProducesCue",
-  one: {
-    object: objBuildPipeline,
-    metadata: {
-      apiName: "audioCues",
-      displayName: "audioCues",
-      pluralDisplayName: "audioCues",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objAudioCue,
-    metadata: {
-      apiName: "producingBuild",
-      displayName: "producingBuild",
-      pluralDisplayName: "producingBuild",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCatalogContainsSpec = defineLink({
-  apiName: "catalogContainsSpec",
+export const linkCatalogEntryGameSpec = defineLink({
+  apiName: "catalogEntryGameSpec",
   one: {
     object: objCatalogEntry,
     metadata: {
-      apiName: "specs",
-      displayName: "specs",
-      pluralDisplayName: "specs",
+      apiName: "indexedSpecs",
+      displayName: "indexedSpecs",
+      pluralDisplayName: "indexedSpecs",
       visibility: "NORMAL",
     },
   },
@@ -288,14 +333,60 @@ export const linkCatalogContainsSpec = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkServerServesCatalog = defineLink({
-  apiName: "serverServesCatalog",
+export const linkGameSpecAudioCue = defineLink({
+  apiName: "gameSpecAudioCue",
+  one: {
+    object: objGameSpec,
+    metadata: {
+      apiName: "audioCues",
+      displayName: "audioCues",
+      pluralDisplayName: "audioCues",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAudioCue,
+    metadata: {
+      apiName: "sourceSpec",
+      displayName: "sourceSpec",
+      pluralDisplayName: "sourceSpec",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkBuildPipelineRuntimeTemplate = defineLink({
+  apiName: "buildPipelineRuntimeTemplate",
+  one: {
+    object: objBuildPipeline,
+    metadata: {
+      apiName: "renderedTemplates",
+      displayName: "renderedTemplates",
+      pluralDisplayName: "renderedTemplates",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRuntimeTemplate,
+    metadata: {
+      apiName: "sourceBuild",
+      displayName: "sourceBuild",
+      pluralDisplayName: "sourceBuild",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGraphServerCatalogEntry = defineLink({
+  apiName: "graphServerCatalogEntry",
   one: {
     object: objGraphServer,
     metadata: {
-      apiName: "servedCatalogs",
-      displayName: "servedCatalogs",
-      pluralDisplayName: "servedCatalogs",
+      apiName: "servedEntries",
+      displayName: "servedEntries",
+      pluralDisplayName: "servedEntries",
       visibility: "NORMAL",
     },
   },
@@ -311,40 +402,63 @@ export const linkServerServesCatalog = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSpecUsesTemplate = defineLink({
-  apiName: "specUsesTemplate",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "gamekaBusinessToRepositoryAnchor",
   one: {
-    object: objGameSpec,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "templates",
-      displayName: "templates",
-      pluralDisplayName: "templates",
+      apiName: "gamekaBusinessGovernedRecords",
+      displayName: "gamekaBusinessGovernedRecords",
+      pluralDisplayName: "gamekaBusinessGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRuntimeTemplate,
+    object: objGameSpec,
     metadata: {
-      apiName: "usedBySpec",
-      displayName: "usedBySpec",
-      pluralDisplayName: "usedBySpec",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "gamekaBusinessToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "gamekaBusinessDomainItems",
+      displayName: "gamekaBusinessDomainItems",
+      pluralDisplayName: "gamekaBusinessDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGameSpec,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterGameSpec = defineCreateObjectAction({
   objectType: objGameSpec,
   apiName: "register-game-spec",
-  displayName: "Register Game Specification",
-  description: "Registers a new game specification into the catalog, validating consistency and computing initial cost estimates.",
+  displayName: "Register Game Spec",
+  description: "Admits a game specification into the catalog after validation, setting isRegistered to true and recording the registration timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     specName: reqStr(),
-    version: reqStr(),
-    isConsistent: reqBool(),
+    specVersion: reqStr(),
+    balanceScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,32 +471,13 @@ export const actionTriggerBuild = defineCreateObjectAction({
   objectType: objBuildPipeline,
   apiName: "trigger-build",
   displayName: "Trigger Build",
-  description: "Initiates a kbb build for a given game spec, rendering runtime sources and audio cues.",
+  description: "Initiates a kbb produce build for a given game spec, creating a new BuildPipeline record with executionMode set and startedAt timestamped.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     buildId: reqStr(),
-    outputDirectory: reqStr(),
-    legsFile: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionMirrorAudioCue = defineCreateObjectAction({
-  objectType: objAudioCue,
-  apiName: "mirror-audio-cue",
-  displayName: "Mirror Audio Cue",
-  description: "Mirrors a rendered audio artifact from murakumo.cloud to the persistent artifact store.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    cueName: reqStr(),
-    renderHost: reqStr(),
-    durationMs: reqInt(),
+    outputPath: reqStr(),
+    legCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -395,13 +490,32 @@ export const actionRefreshCatalog = defineCreateObjectAction({
   objectType: objCatalogEntry,
   apiName: "refresh-catalog",
   displayName: "Refresh Catalog",
-  description: "Re-indexes the catalog from the current state of specs/ and build history.",
+  description: "Re-indexes all registered game specs into the catalog, updating lastRefreshedAt and syncing isActive status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    catalogId: reqStr(),
+    catalogKey: reqStr(),
+    displayName: reqStr(),
     isicCode: reqStr(),
-    entryCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionMirrorAudioCue = defineCreateObjectAction({
+  objectType: objAudioCue,
+  apiName: "mirror-audio-cue",
+  displayName: "Mirror Audio Cue",
+  description: "Copies an audio cue asset to the persistent audio store, setting isMirrored to true.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    cueName: reqStr(),
+    cueType: reqStr(),
+    durationMs: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,13 +528,13 @@ export const actionHealthCheckServer = defineCreateObjectAction({
   objectType: objGraphServer,
   apiName: "health-check-server",
   displayName: "Health Check Server",
-  description: "Pings the graph server endpoint and updates its health status.",
+  description: "Pings the graph server endpoint and updates isHealthy and lastHealthCheckAt accordingly.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     serverName: reqStr(),
     endpointUrl: reqStr(),
-    isHealthy: reqBool(),
+    port: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

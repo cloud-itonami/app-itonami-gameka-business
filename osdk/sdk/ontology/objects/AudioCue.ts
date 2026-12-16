@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BuildPipeline } from './BuildPipeline.js';
+import type { GameSpec } from './GameSpec.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace AudioCue {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cueName'
+    | 'cueType'
     | 'durationMs'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isMirrored'
-    | 'renderHost'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'volumeLevel';
 
   export interface Links {
-    readonly producingBuild: $SingleLinkAccessor<BuildPipeline>;
+    readonly sourceSpec: $SingleLinkAccessor<GameSpec>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +56,12 @@ export namespace AudioCue {
      *   display name: 'CueName'
      */
     readonly cueName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CueType'
+     */
+    readonly cueType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +101,15 @@ export namespace AudioCue {
     /**
      *   property status: active
      *
-     *   display name: 'RenderHost'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renderHost: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +122,12 @@ export namespace AudioCue {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VolumeLevel'
+     */
+    readonly volumeLevel: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface AudioCue extends $ObjectTypeDefinition {
     strictProps: AudioCue.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AudioCue';
-    description: 'An individual audio asset rendered on murakumo.cloud for a game build.';
+    description: "An audio cue plan entry that prevents a build from being silent, mapped from the game spec's audio section.";
     displayName: 'Audio Cue';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface AudioCue extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingBuild: $ObjectMetadata.Link<BuildPipeline, false>;
+      sourceSpec: $ObjectMetadata.Link<GameSpec, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +197,12 @@ export interface AudioCue extends $ObjectTypeDefinition {
        *   display name: 'CueName'
        */
       cueName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CueType'
+       */
+      cueType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +242,15 @@ export interface AudioCue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RenderHost'
+       *   display name: 'OntologyVerificationState'
        */
-      renderHost: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +263,12 @@ export interface AudioCue extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VolumeLevel'
+       */
+      volumeLevel: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.AudioCue';
     status: 'ACTIVE';

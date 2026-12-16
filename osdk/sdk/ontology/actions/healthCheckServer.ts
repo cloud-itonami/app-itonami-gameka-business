@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace healthCheckServer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -50,8 +56,32 @@ export namespace healthCheckServer {
     isHealthy: {
       displayName: 'IsHealthy';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
+    };
+    lastHealthCheckAt: {
+      displayName: 'LastHealthCheckAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    port: {
+      displayName: 'Port';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     serverName: {
       displayName: 'ServerName';
@@ -80,9 +110,11 @@ export namespace healthCheckServer {
   };
 
   /**
-   * Pings the graph server endpoint and updates its health status.
+   * Pings the graph server endpoint and updates isHealthy and lastHealthCheckAt accordingly.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -95,7 +127,15 @@ export namespace healthCheckServer {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHealthy: ActionParam.PrimitiveType<'boolean'>;
+    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastHealthCheckAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly port: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly serverName: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +149,7 @@ export namespace healthCheckServer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Pings the graph server endpoint and updates its health status.
+     * Pings the graph server endpoint and updates isHealthy and lastHealthCheckAt accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: healthCheckServer.Params,
@@ -124,19 +164,24 @@ export namespace healthCheckServer {
 }
 
 /**
- * Pings the graph server endpoint and updates its health status.
+ * Pings the graph server endpoint and updates isHealthy and lastHealthCheckAt accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} endpointUrl
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isHealthy
+ * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheckAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} port
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} serverName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"integer">} [uptimeSeconds]
@@ -145,7 +190,7 @@ export namespace healthCheckServer {
 export interface healthCheckServer extends ActionDefinition<healthCheckServer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'healthCheckServer';
-    description: 'Pings the graph server endpoint and updates its health status.';
+    description: 'Pings the graph server endpoint and updates isHealthy and lastHealthCheckAt accordingly.';
     displayName: 'Health Check Server';
     modifiedEntities: {
       GraphServer: {
